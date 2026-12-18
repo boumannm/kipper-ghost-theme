@@ -6,7 +6,6 @@ export default defineConfig(({mode}) => ({
     base: './',
     publicDir: false,
     css: {
-        devSourcemap: true,
         preprocessorOptions: {
             scss: {
                 // Bootstrap 5.3 still uses Sass @import and global functions.

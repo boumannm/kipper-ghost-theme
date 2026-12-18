@@ -2,6 +2,16 @@
 
 All notable changes to Kipper. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- A GitHub Actions workflow that runs gscan, the translation check and a build check on every pull request and on pushes to `main`.
+
+### Changed
+
+- `npm run test:ci` now fails on any gscan error, not only fatal ones.
+
 ## [2.0.1] - 2026-12-18
 
 ### Fixed

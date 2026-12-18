@@ -1,0 +1,47 @@
+name: Theme checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: theme-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gscan:
+    name: gscan, translations and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Fails on any gscan error for Ghost 6, gscan's default target.
+      # Warnings and recommendations are printed but don't fail the check.
+      - name: Check theme with gscan
+        run: npx gscan --verbose .
+
+      - name: Check translations
+        run: npm run test:locales
+
+      # assets/built/ is committed, so it must match a fresh build of src/
+      - name: Check that assets/built is up to date
+        run: |
+          npm run build
+          if ! git diff --quiet -- assets/built; then
+            echo "::error::assets/built/ is out of date. Run 'npm run build' and commit the result."
+            git diff --stat -- assets/built
+            exit 1
+          fi
