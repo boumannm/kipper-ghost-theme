@@ -13,7 +13,7 @@
 | `npm run dev` | Rebuilds `assets/built/` whenever a file in `src/` changes |
 | `npm run build` | Production build (minified) into `assets/built/` |
 | `npm test` | Checks the theme with [gscan](https://github.com/TryGhost/gscan), Ghost's theme validator |
-| `npm run test:ci` | gscan with fatal errors only, plus the translation check |
+| `npm run test:ci` | gscan (fails on errors) plus the translation check |
 | `npm run test:locales` | Compares `locales/*.json` with the `{{t}}` strings in the templates |
 | `npm run icons` | Regenerates the SVG icon partials in `partials/icons/` |
 | `npm run zip` | Builds and writes `dist/kipper-<version>.zip` for upload |
@@ -92,6 +92,17 @@ docker run -d --name kipper-ghost --memory 900m -p 127.0.0.1:2368:2368 \
 Open http://localhost:2368/ghost, create the owner account, and activate Kipper in **Settings → Design & branding → Change theme**. After a rebuild, unzip again and run `docker restart kipper-ghost` so Ghost reloads the templates.
 
 Before a release, check at least: the home page (featured post, pagination), a post with wide and full images, a members-only and a paid post while logged out, a tag page, an author page, a static page, a 404, light and dark mode, and a narrow screen.
+
+## Continuous integration
+
+`.github/workflows/theme-checks.yml` runs on every pull request and on pushes to `main`. It:
+
+1. installs the locked dependencies (`npm ci`),
+2. runs gscan, which fails on any error for Ghost 6 (warnings are shown but don't fail),
+3. checks that `locales/*.json` matches the templates, and
+4. rebuilds the assets and fails if `assets/built/` differs from what's committed.
+
+If the last step fails, run `npm run build` and commit `assets/built/`.
 
 ## Releasing
 
