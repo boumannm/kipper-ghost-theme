@@ -1,47 +1,83 @@
 {{!< default}}
-{{! The tag above means - insert everything in this file into the {body} of the default.hbs template }}
-  <div class="row h-100 page-row">
-  {{#post}}
-      <div class="col col-xs-12 col-md-12 col-lg-12 main-content post-access-{{visibility}}">
-      <article>
-         <img
-            src="{{#if feature_image}}{{img_url feature_image}}{{else}}{{asset "images/fallback-image.jpg"}}{{/if}}"
-            class="top-image"
-            alt="{{title}}"
-            title="{{title}}"
-            loading="lazy"
-          />
-        <div class="post-head">
-              <h1 class="top-title text-center">{{title}}</h1>
-              <div class="post-subitems text-center">
-                <i class="fas fa-clock"></i><small class="text-muted badge"><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="DD MMMM YYYY"}}</time></small>
-                {{#primary_author}}<img src="{{#if profile_image}}{{img_url profile_image}}{{else}}{{asset "images/fallback-user.jpg"}}{{/if}}" class="homepage-avatar" alt="{{t "Written by"}} {{name}}" title="{{t "Written by"}} {{name}}"></a><small class="text-muted badge">{{name}}</small>{{/primary_author}}
-                <i class="fas fa-book"></i><small class="text-muted badge">{{reading_time seconds=(t "< 1 min read") minute=(t "1 min read") minutes=(t "% min read")}}</small>
-              </div>
+{{!-- A single post --}}
+
+{{#post}}
+<article class="article post-access-{{visibility}} {{post_class}}">
+
+    <header class="article-header post-head">
+        {{#primary_tag}}<a class="article-tag" href="{{url}}">{{name}}</a>{{/primary_tag}}
+        <h1 class="top-title article-title">{{title}}</h1>
+        {{#if custom_excerpt}}<p class="article-excerpt subtext">{{custom_excerpt}}</p>{{/if}}
+
+        <div class="post-subitems article-meta">
+            <span class="article-authors">
+                {{#foreach authors}}
+                    <a href="{{url}}" class="article-author">
+                        <img src="{{#if profile_image}}{{img_url profile_image size="xs"}}{{else}}{{asset "images/fallback-user.jpg"}}{{/if}}" class="homepage-avatar" alt="">
+                        {{name}}
+                    </a>
+                {{/foreach}}
+            </span>
+            <span class="article-meta-item">{{> "icons/clock"}}<time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMMM YYYY"}}</time></span>
+            <span class="article-meta-item">{{> "icons/book-open"}}{{reading_time seconds=(t "< 1 min read") minute=(t "1 min read") minutes=(t "% min read")}}</span>
+            {{> "post/badge"}}
         </div>
-         <hr class="fancy-hr" />
-      <div class="post-content">
-          {{#if access}}
-              {{content}}
+    </header>
 
-              {{#if @member.paid}}
+    {{#if feature_image}}
+        <figure class="article-image">
+            {{> "post/image" class="top-image" sizes="(min-width: 1000px) 960px, 92vw" eager=true}}
+            {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+        </figure>
+    {{/if}}
+
+    <hr class="fancy-hr">
+
+    {{!-- {{content}} also renders Ghost's paywall call to action when the reader has no access --}}
+    <section class="gh-content post-content">
+        {{content}}
+    </section>
+
+    {{#if access}}
+        {{#if @site.members_enabled}}
+            {{#if @member.paid}}
                 <p class="subscription-text">{{t "Awesome to see you are a paying member 🎉"}}</p>
-              {{else if @member}}
+            {{else if @member}}
                 <p class="subscription-text">{{t "Thank you for being a member 🙌"}}</p>
-              {{else}}
-                <p class="subscription-text">{{t "Sign-up to view our Premium content."}}</p>
-              {{/if}}
+            {{/if}}
+        {{/if}}
+    {{/if}}
 
-              {{#if tags}}
-                <div class="tagslist">
-                  {{#foreach tags}}
-                    <a href="{{@site.url}}/tag/{{name}}" class="hvr-grow">#{{name}}</a>
-                  {{/foreach}}
-                </div>
-              {{/if}}<!-- end tags if -->
-          {{/if}}
-      </div>
-      </article>
-    </div>
+    <footer class="article-footer">
+        {{#if tags}}
+            <div class="tagslist">
+                {{#foreach tags}}<a href="{{url}}" class="hvr-grow">#{{name}}</a>{{/foreach}}
+            </div>
+        {{/if}}
+
+        {{#if @custom.show_share_buttons}}
+            {{> "post/share"}}
+        {{/if}}
+
+        {{#if @custom.show_author_box}}
+            {{#foreach authors}}
+                {{> "post/author-box"}}
+            {{/foreach}}
+        {{/if}}
+    </footer>
+
+    {{#if @custom.show_newsletter_signup}}
+        {{> "newsletter-signup"}}
+    {{/if}}
+
+    {{#if comments}}
+        <section class="article-comments">
+            {{comments}}
+        </section>
+    {{/if}}
+
+    {{#if @custom.show_related_posts}}
+        {{> "post/related-posts"}}
+    {{/if}}
+</article>
 {{/post}}
-</div>

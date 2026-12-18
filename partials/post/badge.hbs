@@ -1,0 +1,4 @@
+{{!-- Access badge for posts that are not public --}}
+{{#match visibility "paid"}}<span class="premium">{{t "Premium"}}</span>{{/match}}
+{{#match visibility "members"}}<span class="premium">{{t "Members-Only"}}</span>{{/match}}
+{{#match visibility "tiers"}}<span class="premium">{{t "Premium"}}</span>{{/match}}

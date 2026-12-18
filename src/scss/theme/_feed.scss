@@ -1,0 +1,156 @@
+// Featured post, post lists, archive headers and pagination
+
+.featured-post {
+    align-items: center;
+    padding-block: 30px;
+    row-gap: 1.5rem;
+}
+
+.featured-label,
+.post-card-tag,
+.article-tag {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+}
+
+.featured-title {
+    margin-top: 0.25rem;
+}
+
+.source-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-block: 10px;
+}
+
+.post-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.post-feed-empty {
+    text-align: center;
+    color: var(--color-muted);
+}
+
+.post-card {
+    align-items: center;
+    row-gap: 1rem;
+    padding-block: 10px;
+}
+
+.post-card-image-link {
+    display: block;
+}
+
+.post-card-image {
+    aspect-ratio: 4 / 3;
+}
+
+.post-card-title {
+    margin: 0.2rem 0 0.4rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2rem);
+
+    a {
+        color: var(--color-text);
+
+        &:hover {
+            color: var(--accent-text);
+        }
+    }
+}
+
+.subtext-content {
+    margin-bottom: 0;
+    font-weight: 300;
+    color: var(--color-text-alt);
+}
+
+.post-card-footer {
+    margin-top: 0.75rem;
+}
+
+.post-card-meta {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.meta-sep {
+    margin-inline: 0.35em;
+}
+
+// Tag and author archive headers
+.archive-header {
+    padding: 20px;
+    text-align: center;
+
+    .top-section-title {
+        margin-top: 20px;
+        font-size: 2rem;
+        font-weight: 600;
+    }
+}
+
+.archive-description {
+    max-width: 600px;
+    margin: 0.5rem auto 0;
+    color: var(--color-text-alt);
+}
+
+.archive-count,
+.archive-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.socials-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 10px;
+}
+
+// Pagination
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 40px 0 20px;
+}
+
+.pagination-link {
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-text);
+
+    &:hover {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #fff;
+    }
+}
+
+.pagination-current {
+    font-weight: 600;
+    color: var(--color-muted);
+}

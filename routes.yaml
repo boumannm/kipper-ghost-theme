@@ -1,7 +1,6 @@
+# Ghost's default routes, for reference. Kipper needs no custom routes.
+# Upload a routes.yaml in Settings > Labs > Routes if you want to change them.
 routes:
-  /signup/: members/signup
-  /signin/: members/signin
-  /account/: members/account
 
 collections:
   /:

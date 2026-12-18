@@ -1,21 +1,13 @@
 {{!< default}}
-{{! The tag above means - insert everything in this file into the {body} of the default.hbs template }}
+{{!-- Shown for 404s and other errors --}}
 
-<script>
-function goBack() {
-    window.history.back();
-}
-</script>
-<div class="row page-row error-row">
-  <div class="col col-sm-12">
-    <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-    <div class="card-block card-block-error">
-      <h2 class="card-title">{{t "Error"}}</h2>
-      <p class="card-text">{{t "This post/page doesn't exist anymore or has been made unavailable. To continue please click the back button or select one of the buttons below."}}</p>
-        <div class="card-actions-bottom">
-          <a class="btn btn-primary read-more-btn" onclick="goBack()">{{t "Return to previous page"}}</a>
-          <a class="btn btn-primary read-more-btn" href="/">{{t "Return to the homepage"}}</a>
-        </div>
+<section class="error-page">
+    <span class="error-icon">{{> "icons/warning"}}</span>
+    <h1 class="error-code">{{statusCode}}</h1>
+    <p class="error-message">{{message}}</p>
+    <p class="error-text">{{t "This post/page doesn't exist anymore or has been made unavailable. To continue please click the back button or select one of the buttons below."}}</p>
+    <div class="error-actions">
+        <a class="button-url button-outline" href="javascript:history.back()">{{t "Return to previous page"}}</a>
+        <a class="button-url button-solid" href="{{@site.url}}">{{t "Return to the homepage"}}</a>
     </div>
-  </div>  
-</div>
+</section>

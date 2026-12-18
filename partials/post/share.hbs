@@ -1,0 +1,11 @@
+{{!-- Share links. The native-share and copy buttons stay hidden until the browser supports them (see src/js/share.js). --}}
+<div class="share" data-share data-share-url="{{url absolute="true"}}" data-share-title="{{title}}">
+    <span class="share-label">{{t "Share this"}}</span>
+    <button class="icon-button" type="button" data-share-native hidden aria-label="{{t "Share this"}}">{{> "icons/share"}}</button>
+    <a class="icon-button" href="https://x.com/intent/post?url={{encode (url absolute="true")}}&text={{encode title}}" target="_blank" rel="noopener noreferrer" aria-label="{{t "Share on"}} X">{{> "icons/twitter"}}</a>
+    <a class="icon-button" href="https://bsky.app/intent/compose?text={{encode title}}%20{{encode (url absolute="true")}}" target="_blank" rel="noopener noreferrer" aria-label="{{t "Share on"}} Bluesky">{{> "icons/bluesky"}}</a>
+    <a class="icon-button" href="https://www.facebook.com/sharer/sharer.php?u={{encode (url absolute="true")}}" target="_blank" rel="noopener noreferrer" aria-label="{{t "Share on"}} Facebook">{{> "icons/facebook"}}</a>
+    <a class="icon-button" href="https://www.linkedin.com/sharing/share-offsite/?url={{encode (url absolute="true")}}" target="_blank" rel="noopener noreferrer" aria-label="{{t "Share on"}} LinkedIn">{{> "icons/linkedin"}}</a>
+    <a class="icon-button" href="mailto:?subject={{encode title}}&body={{encode (url absolute="true")}}" aria-label="{{t "Share by email"}}">{{> "icons/envelope"}}</a>
+    <button class="icon-button share-copy" type="button" data-share-copy data-copied-text="{{t "Link copied"}}" hidden>{{> "icons/link"}}<span data-share-copy-label>{{t "Copy link"}}</span></button>
+</div>

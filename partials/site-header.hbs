@@ -1,0 +1,38 @@
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="{{t "Main"}}">
+        <div class="container-fluid">
+            <a href="{{@site.url}}" class="navbar-brand header-url">
+                {{#if @site.logo}}
+                    <img src="{{img_url @site.logo size="s"}}" alt="{{@site.title}}" class="head-logo">
+                {{else}}
+                    {{#if @site.icon}}<img src="{{img_url @site.icon size="xs"}}" alt="" class="head-logo">{{/if}}
+                    <span class="site-title">{{@site.title}}</span>
+                {{/if}}
+            </a>
+
+            <div class="navbar-actions">
+                <button class="icon-button" type="button" data-ghost-search aria-label="{{t "Search"}}">{{> "icons/search"}}</button>
+                <button class="navbar-toggler icon-button" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTop" aria-controls="navbarTop" aria-expanded="false" aria-label="{{t "Menu"}}">
+                    {{> "icons/bars"}}
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarTop">
+                {{navigation}}
+
+                {{#if @site.members_enabled}}
+                    <div class="navbar-members">
+                        {{#if @member}}
+                            <a class="button-url button-outline" href="#/portal/account" data-portal="account">{{> "icons/user"}}<span>{{t "Account"}}</span></a>
+                        {{else}}
+                            <a class="nav-link" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
+                            {{#unless @site.members_invite_only}}
+                                <a class="button-url button-solid" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
+                            {{/unless}}
+                        {{/if}}
+                    </div>
+                {{/if}}
+            </div>
+        </div>
+    </nav>
+</header>

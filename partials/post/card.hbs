@@ -1,0 +1,25 @@
+{{!-- One post in a list (home, tag, author). Expects a post as context. --}}
+<article class="row post-card post-wrap post-access-{{visibility}} {{post_class}}">
+    <a class="col-12 col-md-4 post-card-image-link" href="{{url}}" tabindex="-1" aria-hidden="true">
+        {{> "post/image" class="top-image post-card-image" sizes="(min-width: 768px) 300px, 92vw"}}
+    </a>
+
+    <div class="col-12 col-md-8 post-card-content">
+        {{#primary_tag}}<a class="post-card-tag" href="{{url}}">{{name}}</a>{{/primary_tag}}
+        <h2 class="post-card-title highlight"><a href="{{url}}">{{title}}</a></h2>
+        {{> "post/badge"}}
+        {{#if custom_excerpt}}
+            <p class="post-card-excerpt subtext-content">{{custom_excerpt}}</p>
+        {{else}}
+            <p class="post-card-excerpt subtext-content">{{excerpt words="33"}}</p>
+        {{/if}}
+        <div class="post-card-footer source-item">
+            <a href="{{url}}" class="button-url hvr-grow">{{> "icons/arrow-right"}}<span>{{t "Read More"}}</span></a>
+            <span class="post-card-meta">
+                <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMMM YYYY"}}</time>
+                <span class="meta-sep" aria-hidden="true">&middot;</span>
+                {{reading_time seconds=(t "< 1 min read") minute=(t "1 min read") minutes=(t "% min read")}}
+            </span>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,119 @@
+// Members: access badges, thank-you note, newsletter signup form
+
+.premium {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: var(--radius-small);
+    background: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #fff;
+}
+
+.post-access-members .post-card-content,
+.post-access-paid .post-card-content,
+.post-access-tiers .post-card-content {
+    position: relative;
+}
+
+.subscription-text {
+    max-width: var(--content-width);
+    margin: 2.5rem auto 0;
+    padding: 2rem 1rem;
+    border-radius: var(--radius-small);
+    background: var(--accent);
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+}
+
+// Newsletter signup box
+.newsletter-signup {
+    width: 100%;
+    margin-block: 3rem 1rem;
+}
+
+.article .newsletter-signup {
+    max-width: var(--content-width);
+    padding: 0;
+}
+
+.newsletter-signup-inner {
+    padding: 2rem 1.5rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    text-align: center;
+}
+
+.newsletter-signup-title {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.newsletter-signup-text {
+    margin: 0.5rem auto 1.25rem;
+    color: var(--color-text-alt);
+}
+
+.newsletter-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 480px;
+    margin-inline: auto;
+
+    input {
+        flex: 1 1 220px;
+        min-width: 0;
+        padding: 0.6rem 0.9rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-small);
+        background: var(--color-bg);
+        color: var(--color-text);
+    }
+
+    .button-url {
+        justify-content: center;
+    }
+}
+
+// Ghost adds .loading, .success and .error to forms with data-members-form
+.newsletter-form {
+    .button-loading,
+    .form-message {
+        display: none;
+    }
+
+    .form-message {
+        margin: 1rem 0 0;
+        font-weight: 600;
+    }
+
+    &.loading {
+        .button-label {
+            display: none;
+        }
+
+        .button-loading {
+            display: inline;
+        }
+    }
+
+    &.success {
+        .newsletter-form-row {
+            display: none;
+        }
+
+        .form-message-success {
+            display: block;
+        }
+    }
+
+    &.error .form-message-error {
+        display: block;
+        color: #d33;
+    }
+}
