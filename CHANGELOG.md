@@ -2,7 +2,7 @@
 
 All notable changes to Kipper. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
+## [2.0.2] - 2026-12-18
 
 ### Added
 
@@ -11,6 +11,7 @@ All notable changes to Kipper. The format follows [Keep a Changelog](https://kee
 ### Changed
 
 - `npm run test:ci` now fails on any gscan error, not only fatal ones.
+- Removed the deprecated `css.devSourcemap` option from the Vite config. It only affected the dev server, which the theme doesn't use.
 
 ## [2.0.1] - 2026-12-18
 
