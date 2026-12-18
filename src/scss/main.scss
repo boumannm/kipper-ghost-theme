@@ -1,0 +1,30 @@
+// Kipper theme styles. Built by Vite into assets/built/main.css.
+
+// Self-hosted variable fonts (no Google Fonts request)
+@import "@fontsource-variable/open-sans/wght.css";
+@import "@fontsource-variable/open-sans/wght-italic.css";
+@import "@fontsource-variable/quicksand/wght.css";
+
+// Bootstrap: only the parts the theme uses
+@import "bootstrap-config";
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/helpers";
+
+// Kipper
+@import "theme/variables";
+@import "theme/base";
+@import "theme/header";
+@import "theme/feed";
+@import "theme/article";
+@import "theme/content";
+@import "theme/members";
+@import "theme/footer";
+@import "theme/error";

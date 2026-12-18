@@ -1,0 +1,26 @@
+{{!< default}}
+{{!-- A static page. "Show title and feature image" can be switched off per page in the editor. --}}
+
+{{#post}}
+<article class="article page-article {{post_class}}">
+    {{#match @page.show_title_and_feature_image}}
+        <header class="article-header post-head">
+            <h1 class="top-title article-title">{{title}}</h1>
+            {{#if custom_excerpt}}<p class="article-excerpt subtext">{{custom_excerpt}}</p>{{/if}}
+        </header>
+
+        {{#if feature_image}}
+            <figure class="article-image">
+                {{> "post/image" class="top-image" sizes="(min-width: 1000px) 960px, 92vw" eager=true}}
+                {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+            </figure>
+        {{/if}}
+
+        <hr class="fancy-hr">
+    {{/match}}
+
+    <section class="gh-content post-content">
+        {{content}}
+    </section>
+</article>
+{{/post}}

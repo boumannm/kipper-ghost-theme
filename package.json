@@ -1,9 +1,12 @@
 {
   "name": "kipper",
-  "description": "A Minimalist Ghost theme for your website or blog.",
-  "version": "1.0.0-beta1",
+  "description": "A minimalist Ghost theme for your website or blog.",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
   "engines": {
-      "ghost": ">=4.0.0"
+    "ghost": ">=6.0.0",
+    "node": ">=22"
   },
   "license": "MIT",
   "screenshots": {
@@ -11,23 +14,107 @@
     "mobile": "assets/screenshot-mobile.png"
   },
   "author": {
-    "name": "Michael Boumann",  
-    "email": "kipper-ghost@boumann.dev"
+    "name": "Michael Boumann",
+    "email": "kipper-ghost@boumann.dev",
+    "url": "https://boumann.dev"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/boumannm/kipper-ghost-theme.git"
   },
   "bugs": "https://github.com/boumannm/kipper-ghost-theme/issues",
- 
-  "config": {
-      "posts_per_page": 5
-  },
-  "card_assets": {
-    "exclude": ["bookmark","gallery"]
-  },
   "keywords": [
     "ghost-theme",
     "blog"
-  ]
+  ],
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "build": "vite build",
+    "icons": "node scripts/icons.mjs",
+    "test": "gscan .",
+    "test:ci": "gscan --fatal --verbose . && node scripts/check-locales.mjs",
+    "test:locales": "node scripts/check-locales.mjs",
+    "zip": "npm run build && node scripts/zip.mjs"
+  },
+  "config": {
+    "posts_per_page": 6,
+    "image_sizes": {
+      "xs": {
+        "width": 160
+      },
+      "s": {
+        "width": 400
+      },
+      "m": {
+        "width": 750
+      },
+      "l": {
+        "width": 1000
+      },
+      "xl": {
+        "width": 1600
+      },
+      "xxl": {
+        "width": 2000
+      }
+    },
+    "card_assets": true,
+    "custom": {
+      "color_scheme": {
+        "type": "select",
+        "options": ["Light", "Dark", "System"],
+        "default": "Light",
+        "description": "System follows the light or dark setting of the reader's device"
+      },
+      "show_newsletter_signup": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show a newsletter signup box to visitors who are not members yet"
+      },
+      "newsletter_signup_text": {
+        "type": "text",
+        "default": "Get the latest posts delivered right to your inbox.",
+        "description": "Text shown in the newsletter signup box"
+      },
+      "show_featured_post": {
+        "type": "boolean",
+        "default": true,
+        "group": "homepage",
+        "description": "Show the latest featured post above the post list on the first page"
+      },
+      "show_related_posts": {
+        "type": "boolean",
+        "default": true,
+        "group": "post",
+        "description": "Show posts with the same primary tag below each post"
+      },
+      "show_share_buttons": {
+        "type": "boolean",
+        "default": true,
+        "group": "post",
+        "description": "Show share and copy-link buttons below each post"
+      },
+      "show_author_box": {
+        "type": "boolean",
+        "default": true,
+        "group": "post",
+        "description": "Show the author's name, bio and links below each post"
+      },
+      "show_theme_credit": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show the Kipper credit in the footer"
+      }
+    }
+  },
+  "devDependencies": {
+    "@fontsource-variable/open-sans": "^5.3.1",
+    "@fontsource-variable/quicksand": "^5.3.1",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "archiver": "^8.0.0",
+    "bootstrap": "^5.3.9",
+    "gscan": "^6.8.0",
+    "sass-embedded": "^1.109.0",
+    "vite": "^8.4.4"
+  }
 }

@@ -1,0 +1,227 @@
+// General layout and typography
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+p,
+li {
+    font-weight: 300;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+h4 {
+    font-size: 1.25em;
+}
+
+a {
+    color: var(--color-text);
+    transition: color 0.2s ease-in-out;
+
+    &:hover {
+        color: var(--accent-text);
+    }
+}
+
+.container-wrap {
+    max-width: var(--site-width);
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+
+.site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.site-main {
+    flex-grow: 1;
+    width: 100%;
+}
+
+hr {
+    width: 100%;
+    margin-block: 35px;
+    color: var(--color-border);
+    opacity: 1;
+}
+
+.fancy-hr {
+    width: 85px;
+    height: 4px;
+    margin-inline: auto;
+    border: none;
+    background: var(--accent);
+    opacity: 1;
+}
+
+.top-title {
+    margin-top: 50px;
+    font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--color-text-alt);
+
+    a {
+        color: inherit;
+    }
+}
+
+.subtext {
+    max-width: 700px;
+    margin-bottom: 0;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--color-text-alt);
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+    fill: currentColor;
+}
+
+// Buttons and button-like links
+.button-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 5px;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: none;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    cursor: pointer;
+
+    &:hover {
+        color: var(--accent-text);
+        opacity: 0.9;
+    }
+}
+
+.button-solid {
+    padding: 0.55em 1.1em;
+    background: var(--accent);
+    color: #fff;
+
+    &:hover {
+        color: #fff;
+    }
+}
+
+.button-outline {
+    padding: 0.5em 1em;
+    border: 2px solid var(--accent);
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.6rem;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: none;
+    font-size: 1.1rem;
+    color: var(--color-text);
+    cursor: pointer;
+
+    &:hover {
+        color: var(--accent-text);
+        background: var(--color-surface);
+    }
+}
+
+// Keyboard focus
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: #fff;
+
+    &:focus {
+        top: 1rem;
+        color: #fff;
+    }
+}
+
+// Hover animation, after https://github.com/IanLunn/Hover
+.hvr-grow {
+    display: inline-block;
+    vertical-align: middle;
+    transform: perspective(1px) translateZ(0);
+    transition: transform 0.3s;
+
+    &:hover,
+    &:focus-visible,
+    &:active {
+        transform: scale(1.02);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .hvr-grow:hover {
+        transform: none;
+    }
+}
+
+.top-image {
+    display: block;
+    width: 100%;
+    margin-inline: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-image);
+    object-fit: cover;
+}
+
+.avatar-page {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.homepage-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+}

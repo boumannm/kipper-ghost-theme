@@ -1,16 +1,19 @@
-   {{#is "post, page"}}
-      {{#get "posts" limit="5" filter="id:-{{id}}+tag:{{primary_tag.slug}}" as |related|}}
-      <div class="related">
-        <h2>{{t "Related"}}</h2>       
-          <ul class="collection">
-
-            {{#foreach related}}
-                <li class="collection-item"><a href="{{url}}">{{title}}</a></li>
-            {{else}}
-                <p>{{t "No related posts found"}}</p>
-            {{/foreach}}
-
-          </ul>
-        </div>
-    {{/get}}
-  {{/is}}
+{{!-- Up to three other posts with the same primary tag. Expects a post as context. --}}
+{{#if primary_tag}}
+{{#get "posts" limit="3" filter="id:-{{id}}+tags:{{primary_tag.slug}}" include="tags" as |related|}}
+    {{#if related}}
+        <section class="related" aria-labelledby="related-title">
+            <h2 id="related-title">{{t "Related"}}</h2>
+            <div class="related-list">
+                {{#foreach related}}
+                    <a class="related-item hvr-grow" href="{{url}}">
+                        {{> "post/image" class="related-image" sizes="(min-width: 768px) 300px, 92vw"}}
+                        <span class="related-title">{{title}}</span>
+                        <time class="related-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+                    </a>
+                {{/foreach}}
+            </div>
+        </section>
+    {{/if}}
+{{/get}}
+{{/if}}

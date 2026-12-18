@@ -1,0 +1,25 @@
+{{!-- Newsletter signup for visitors who are not members yet. Uses Ghost's members form, so no Portal popup is needed. --}}
+{{#if @site.members_enabled}}
+{{#unless @member}}
+{{#unless @site.members_invite_only}}
+<section class="newsletter-signup container-wrap" aria-labelledby="newsletter-signup-title">
+    <div class="newsletter-signup-inner">
+        <h2 id="newsletter-signup-title" class="newsletter-signup-title">{{t "Subscribe to"}} {{@site.title}}</h2>
+        <p class="newsletter-signup-text">{{#if @custom.newsletter_signup_text}}{{@custom.newsletter_signup_text}}{{else}}{{t "Get the latest posts delivered right to your inbox."}}{{/if}}</p>
+        <form class="newsletter-form" data-members-form="subscribe">
+            <label class="visually-hidden" for="newsletter-email-{{#is "post, page"}}post{{else}}site{{/is}}">{{t "Your email address"}}</label>
+            <div class="newsletter-form-row">
+                <input id="newsletter-email-{{#is "post, page"}}post{{else}}site{{/is}}" data-members-email type="email" placeholder="{{t "youremail@example.com"}}" autocomplete="email" required>
+                <button class="button-url button-solid" type="submit">
+                    <span class="button-label">{{t "Subscribe"}}</span>
+                    <span class="button-loading">{{t "Sending..."}}</span>
+                </button>
+            </div>
+            <p class="form-message form-message-success" role="status">{{t "Great! Check your inbox and click the link to confirm your subscription."}}</p>
+            <p class="form-message form-message-error" role="alert">{{t "Please enter a valid email address!"}}</p>
+        </form>
+    </div>
+</section>
+{{/unless}}
+{{/unless}}
+{{/if}}

@@ -1,0 +1,15 @@
+{{!-- Author card below a post. Expects an author as context. --}}
+<section class="author-box">
+    <a href="{{url}}" class="author-box-image" tabindex="-1" aria-hidden="true">
+        <img src="{{#if profile_image}}{{img_url profile_image size="xs"}}{{else}}{{asset "images/fallback-user.jpg"}}{{/if}}" class="avatar-page" alt="">
+    </a>
+    <div class="author-box-content">
+        <p class="author-box-label">{{t "Written by"}}</p>
+        <h2 class="author-box-name"><a href="{{url}}">{{name}}</a></h2>
+        {{#if bio}}<p class="author-box-bio">{{bio}}</p>{{/if}}
+        <div class="socials-top">
+            {{#if website}}<a href="{{website}}" class="social-link" target="_blank" rel="noopener noreferrer me" aria-label="{{t "Website"}}">{{> "icons/link"}}</a>{{/if}}
+            {{> "social-links"}}
+        </div>
+    </div>
+</section>

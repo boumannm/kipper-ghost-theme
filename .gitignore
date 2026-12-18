@@ -170,3 +170,5 @@ dist
 
 # SvelteKit build / generate output
 .svelte-kit
+### Theme ###
+# Theme zips from `npm run zip`. assets/built/ IS committed, so the theme works when downloaded from GitHub.
