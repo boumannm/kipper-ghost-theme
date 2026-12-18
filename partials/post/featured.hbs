@@ -5,7 +5,7 @@
             <div class="col-12 col-lg-7 featured-post-content">
                 <span class="featured-label">{{t "Featured"}}</span>
                 <h1 class="top-title featured-title"><a href="{{url}}">{{title}}</a></h1>
-                <p class="subtext">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="40"}}{{/if}}</p>
+                <p class="subtext featured-excerpt">{{excerpt}}</p>
                 <div class="source-item">
                     <a href="{{url}}" class="button-url hvr-grow">{{> "icons/arrow-right"}}<span>{{t "Read More"}}</span></a>
                     {{> "post/badge"}}
