@@ -87,6 +87,23 @@
     }
 }
 
+// In the folded mobile menu, line every item up on the left edge
+@include media-breakpoint-down(lg) {
+    .navbar-collapse .navbar-nav .nav-link {
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    .navbar-collapse .navbar-members {
+        padding: 0.5rem 0 1rem;
+        gap: 1.25rem;
+
+        .nav-link {
+            padding-inline: 0;
+        }
+    }
+}
+
 .navbar-members {
     display: flex;
     align-items: center;

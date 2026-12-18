@@ -22,6 +22,24 @@
     margin-top: 0.25rem;
 }
 
+// {{excerpt}} can be long when a post has no custom excerpt, so cut it off by lines
+.featured-excerpt,
+.post-card-excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.featured-excerpt {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+}
+
+.post-card-excerpt {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
 .source-item {
     display: flex;
     flex-wrap: wrap;

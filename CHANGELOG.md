@@ -2,6 +2,13 @@
 
 All notable changes to Kipper. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Fixed
+
+- Excerpts on post cards and the featured post could end in a broken character, for example "you&" for "you'd". Excerpts now show in full and are cut to three lines (four for the featured post) with CSS.
+- In the open mobile menu, Sign in and Subscribe were indented further than the other menu items.
+
 ## [2.0.0] - 2026-12-18
 
 A rebuild for Ghost 6. Kipper 2 needs Ghost 6.0 or later; stay on 1.0.0-beta1 for Ghost 4 and 5.
